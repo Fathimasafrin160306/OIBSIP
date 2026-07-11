@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Modern Calculator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f2f2f2;
+    font-family:'Poppins',sans-serif;
+    padding:20px;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+    width:900px;
+    min-height:650px;
+    background:#17233c;
+    border-radius:30px;
+    display:flex;
+    overflow:hidden;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,0.3);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:220px;
+    background:#101827;
+    padding:40px 25px;
+    color:white;
+}
+
+.sidebar h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.sidebar p{
+    color:#b5b5b5;
+    margin-bottom:30px;
+    font-size:14px;
+}
+
+/* MENU */
+
+.menu{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.menu button{
+    height:70px;
+    border:none;
+    border-radius:18px;
+    background:#1d2942;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.menu button:hover{
+    background:#6c63ff;
+    transform:translateY(-3px);
+}
+
+.menu .active{
+    background:#6c63ff;
+}
+
+/* CALCULATOR */
+
+.calculator{
+    flex:1;
+    padding:40px;
+    color:white;
+}
+
+/* DISPLAY */
+
+.display{
+    width:100%;
+    height:90px;
+    background:#1d2942;
+    border-radius:20px;
+    margin-bottom:30px;
+
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+
+    padding-right:25px;
+
+    font-size:48px;
+    font-weight:500;
+
+    overflow-x:auto;
+}
+
+/* BUTTON GRID */
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+/* BUTTONS */
+
+.buttons button{
+    height:70px;
+    border:none;
+    border-radius:18px;
+
+    background:#243553;
+    color:white;
+
+    font-size:24px;
+    font-weight:500;
+
+    cursor:pointer;
+
+    transition:0.2s;
+}
+
+.buttons button:hover{
+    transform:scale(1.05);
+    background:#32476b;
+}
+
+/* PURPLE BUTTONS */
+
+.purple{
+    background:#6c63ff !important;
+}
+
+.purple:hover{
+    background:#7b73ff !important;
+}
+
+/* EQUAL BUTTON */
+
+.equal{
+    background:#6c63ff !important;
+}
+
+.equal:hover{
+    background:#7b73ff !important;
+}
+
+/* ZERO BUTTON */
+
+.zero{
+    grid-column:span 2;
+}
+
+/* HISTORY */
+
+.history{
+    margin-top:30px;
+}
+
+.history h4{
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.history p{
+    color:#b5b5b5;
+    margin:6px 0;
+    font-size:14px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+    .container{
+        width:100%;
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+    }
+
+    .calculator{
+        width:100%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Calculator</h2>
+
+        <p>Select your calculator</p>
+
+        <div class="menu">
+
+            <button class="active">123</button>
+            <button>$</button>
+
+            <button>⌬</button>
+            <button>⏱</button>
+
+            <button>%</button>
+            <button>√</button>
+
+        </div>
+
+    </div>
+
+    <!-- CALCULATOR -->
+
+    <div class="calculator">
+
+        <!-- DISPLAY -->
+
+        <div class="display" id="display">0</div>
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+            <button onclick="clearDisplay()">AC</button>
+            <button onclick="deleteLast()">⌫</button>
+            <button onclick="appendValue('%')">%</button>
+            <button class="purple" onclick="appendValue('/')">÷</button>
+
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button class="purple" onclick="appendValue('*')">×</button>
+
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button class="purple" onclick="appendValue('-')">−</button>
+
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+            <button class="purple" onclick="appendValue('+')">+</button>
+
+            <!-- LAST ROW -->
+
+            <button class="zero" onclick="appendValue('0')">0</button>
+
+            <button onclick="appendValue('.')">.</button>
+
+            <button class="equal" onclick="calculate()">=</button>
+
+        </div>
+
+        <!-- HISTORY -->
+
+        <div class="history">
+
+            <h4>Recent Calculations</h4>
+
+            <p>92.2 × 4 = 368.8</p>
+            <p>17 × 5 = 85</p>
+            <p>685 × 34 = 23290</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const display = document.getElementById("display");
+
+/* APPEND VALUES */
+
+function appendValue(value){
+
+    if(display.innerText === "0"){
+
+        display.innerText = value;
+    }
+
+    else{
+
+        display.innerText += value;
+    }
+}
+
+/* CLEAR DISPLAY */
+
+function clearDisplay(){
+
+    display.innerText = "0";
+}
+
+/* DELETE LAST */
+
+function deleteLast(){
+
+    display.innerText = display.innerText.slice(0,-1);
+
+    if(display.innerText === ""){
+
+        display.innerText = "0";
+    }
+}
+
+/* CALCULATE */
+
+function calculate(){
+
+    try{
+
+        display.innerText = eval(display.innerText);
+    }
+
+    catch{
+
+        display.innerText = "Error";
+    }
+}
+
+/* KEYBOARD SUPPORT */
+
+document.addEventListener("keydown",(event)=>{
+
+    const key = event.key;
+
+    if(!isNaN(key) || "+-*/.%".includes(key)){
+
+        appendValue(key);
+    }
+
+    else if(key === "Enter"){
+
+        calculate();
+    }
+
+    else if(key === "Backspace"){
+
+        deleteLast();
+    }
+
+    else if(key === "Escape"){
+
+        clearDisplay();
+    }
+});
+
+</script>
+
+</body>
+</html>
